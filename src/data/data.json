@@ -1,0 +1,182 @@
+{
+  "profile": {
+    "name": "Eddy Zhang",
+    "wordmark": "Eddy Zhang",
+    "resumeUrl": "/assets/EddyZhang_Resume.pdf",
+    "heroPhoto": "/assets/EddyZhang_Photo.jpg"
+  },
+
+  "social": {
+    "email": "mailto:edzhangg@gmail.com",
+    "emailDisplay": "edzhangg@gmail.com",
+    "github": "https://github.com/edzhangg",
+    "linkedin": "https://www.linkedin.com/in/edzhangg/"
+  },
+
+  "hero": {
+    "heading": "Hi, I'm Eddy!",
+    "bio": "I'm currently pursuing a Master of Science in Applied Computing (MScAC) at the University of Toronto, focused on machine learning and robotics. I like building systems that combine perception, control, and real-time decision-making.",
+    "learnMoreText": "Learn more about me →",
+    "primaryCta": { "label": "View my work", "href": "#projects" },
+    "secondaryCta": { "label": "Download resume" }
+  },
+
+  "about": {
+    "bio": [
+      "I’m a Master of Science in Applied Computing (MScAC) student at the University of Toronto (AI Concentration), with a degree in Mechatronics Engineering (AI & Computing options) from the University of Waterloo. I’m interested in robot learning and perception: building systems that can sense, understand, and act in the physical world.",
+      "I’ve worked on controls and automation for battery manufacturing at Tesla, real-time perception and LLM pipelines at Huawei, and model evaluation at Cohere. Outside of school, I’m usually 3D printing, cooking new recipes, or out taking photos."
+    ]
+  },
+
+  "projects": [
+    {
+      "slug": "ball-balancing-stewart-platform",
+      "title": "Ball-Balancing Stewart Platform",
+      "tagline": "Real-time computer vision & PID control on a 6-DOF platform",
+      "tools": ["Python", "OpenCV", "PID Controller"],
+      "bullets": [
+        "Utilized OpenCV and Python to detect the ping-pong ball displacement across 3-axes on the platform in real-time",
+        "Implemented and tuned PID controllers to control motor adjustments of the platform using live position feedback"
+      ],
+      "githubUrl": "https://github.com/edzhangg",
+      "image": null
+    },
+    {
+      "slug": "llm-investing-agent",
+      "title": "LLM-Based Investing Agent",
+      "tagline": "An LLM agent that reasons over live market data",
+      "tools": ["Python", "LangChain", "OpenAI API"],
+      "bullets": [
+        "Built an agent with LangChain and the OpenAI API for market analysis over live price data and trends."
+      ],
+      "githubUrl": "https://github.com/edzhangg",
+      "image": null
+    },
+    {
+      "slug": "llm-ad-bidding",
+      "title": "LLMs in Real-Time Advertising Auctions",
+      "tagline": "Valuing ad impressions with LLM embeddings for first-price auctions",
+      "tools": ["Python", "LangChain", "Hugging Face"],
+      "bullets": [
+        "Co-developed a bidding agent for adversarial first-price auctions, outperforming baselines (LightGBM, LinUCB) on reward",
+        "Integrated an LLM-based embedding module to value ad impressions; outperformed TF-IDF and context-free baselines",
+        "Applied knowledge distillation to develop a student model capable of meeting real-time latency constraint (~15 ms)"
+      ],
+      "githubUrl": "https://github.com/edzhangg",
+      "image": null
+    }
+  ],
+
+  "education": [
+    {
+      "years": "2026–2027 (expected)",
+      "school": "University of Toronto",
+      "degree": "Master of Science in Applied Computing",
+      "concentration": "Artificial Intelligence Concentration",
+      "logo": "assets/university_of_toronto_logo.jpeg",
+      "awards": [],
+      "coursework": ["CSC2516 - Neural Networks and Deep Learning",
+                    "CSC2626 - Imitation Learning for Robotics",
+                    "CSC2530 - Computational Imaging and 3D Sensing",
+                    "CSC2514 - Human-Computer Interaction"]
+    },
+    {
+      "years": "2021–2026",
+      "school": "University of Waterloo",
+      "degree": "Bachelor of Applied Science",
+      "concentration": "Mechatronics Engineering, AI & Computing Options",
+      "logo": "assets/UniversityOfWaterloo_logo.jpg",
+      "awards": ["Sandford Fleming Foundation Award for Co-operative Proficiency - Awarded June 2026",
+                  "3x Term Distinction - Awarded Spring 2023 (2B), Fall 2025 (4A), Winter 2026 (4B)",
+                  "President's Scholarship of Distinction - Awarded July 2021"],
+      "coursework": ["ECE 752 - Multi-Agent Systems", 
+                    "ECE 459 - Programming for Performance",
+                    "MTE 484 - Control Applications",
+                    "MSE 446 - Introduction to Machine Learning",
+                    "MTE 544 - Autonomous Mobile Robots"]
+    }
+  ],
+
+  "experience": [
+    {
+      "years": "Jan 2026–Present",
+      "company": "Cohere",
+      "location": "Remote, Canada",
+      "role": "AI Data Trainer (Independent Contractor)",
+      "logo": null,
+      "bullets": [
+        "Evaluated LLM outputs in diverse formats (JSON, CSV, Markdown) to create datasets for model training and evaluation",
+        "Diagnosed issues across 100+ LLM responses and provided annotated feedback for enterprise models and RAG systems"
+
+      ]
+    },
+    {
+      "years": "Jan 2025–Aug 2025",
+      "company": "Huawei Canada",
+      "location": "Markham, ON, Canada",
+      "role": "Software Engineering Intern",
+      "logo": null,
+      "bullets": [
+        "Implemented an agentic deep-research and report writing pipeline leveraging LLMs with Python (LangChain, FastAPI), enhancing report generation speed by 50% and improving the quality of the sources used in the response",
+        "Created and integrated a RAG pipeline using multiple sources and databases, including Neo4j (knowledge graph), ChromaDB (vector database), and web scrapers to ground LLM outputs with citations and reduce hallucinations",
+        "Trained a U-Net model with a synthetic data pipeline for eye-image segmentation, resulting in ~90% similarity (IoU)",
+        "Developed a real-time gaze-tracking perception system with C++ and OpenCV, enabling tracking at 10 ms latency"
+      ]
+    },
+    {
+      "years": "May 2024–Jul 2024",
+      "company": "Tesla, Inc.",
+      "location": "Fremont, CA, United States",
+      "role": "Controls Software Development Intern",
+      "logo": null,
+      "bullets": [
+        "Utilized MATLAB to process and analyze signals received from PLCs to evaluate different communication protocols",
+        "Integrated machinery into plant-wide Manufacturing Execution System, enabling traceability on components used in crucial projects by storing and associating batch numbers with setpoints and sensor values",
+        "Automated sequences of idle machines, reducing operator complexity and improving resource efficiency by 67%"
+      ]
+    },
+    {
+      "years": "Sep 2023–Dec 2023",
+      "company": "Tesla, Inc.",
+      "location": "Fremont, CA, United States",
+      "role": "Automation Engineering Intern",
+      "logo": null,
+      "bullets": [
+        "Commissioned a pilot tool machine by validating sensors for data collection and debugging structured text logic",
+        "Generated data dashboards on Grafana to display critical production and field device data from OPC UA server",
+        "Debugged production-critical machines using Siemens and Beckhoff PLCs, reducing production downtime",
+        "Adapted object-oriented programming concepts to PLC code to standardize programs across various projects"
+      ]
+    },
+    {
+      "years": "Jan 2023–Apr 2023",
+      "company": "Litens Automotive Group",
+      "location": "Vaughan, ON, Canada",
+      "role": "Manufacturing Engineering Intern",
+      "logo": null,
+      "bullets": [
+        "Automated purchase requisition data entry with Python and Visual Basic, resulting in a 50% increase in productivity",
+        "Applied project management skills by regularly meeting with stakeholders to define success metrics and timeline",
+        "Streamlined the design process of the department by using rapid prototyping to reduce lead times by 66%",
+        "Designed lightweight and efficient tooling assemblies for conveyors using SolidWorks, decreasing costs by 25%"
+      ]
+    },
+    {
+      "years": "May 2022–Aug 2022",
+      "company": "Litens Automotive Group",
+      "location": "Vaughan, ON, Canada",
+      "role": "Manufacturing Engineering Intern",
+      "logo": null,
+      "bullets": [
+        "Automated purchase requisition data entry with Python and Visual Basic, resulting in a 50% increase in productivity",
+        "Applied project management skills by regularly meeting with stakeholders to define success metrics and timeline",
+        "Streamlined the design process of the department by using rapid prototyping to reduce lead times by 66%",
+        "Designed lightweight and efficient tooling assemblies for conveyors using SolidWorks, decreasing costs by 25%"
+      ]
+    }
+  ],
+
+  "contact": {
+    "heading": "Let's connect!"
+  }
+}

@@ -1,0 +1,39 @@
+.contact-section {
+  padding-bottom: 32px;
+}
+
+.contact-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 32px;
+  text-align: center;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-footer-name {
+  font: var(--text-body-sm);
+  color: var(--text-muted);
+}
+
+.contact-footer-icons {
+  display: flex;
+  gap: 10px;
+}

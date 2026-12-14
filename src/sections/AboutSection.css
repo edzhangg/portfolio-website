@@ -1,0 +1,11 @@
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-paragraph {
+  font: var(--text-body);
+  color: var(--text-secondary);
+  margin: 0;
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./ds-base.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg-page)}section[id]{scroll-margin-top:88px}.pf-label-lg>div{font-size:1.35rem !important}.pf-exp-row+.pf-exp-row{border-top:1px solid var(--border-default)}.pf-edu-row+.pf-edu-row{border-top:1px solid var(--border-default)}
+@media (max-width:1040px){
+.pf-hero-grid{grid-template-columns:1fr !important}
+.pf-hero-portrait{display:none !important}
+.pf-proj-grid{grid-template-columns:1fr !important}
+.pf-nav-links{display:none !important}
+.pf-nav-mobile{display:flex !important}
+.pf-row{grid-template-columns:44px 1fr !important}
+.pf-row-meta{grid-column:2 !important;grid-row:1 !important}
+.pf-row-content{grid-column:1 / 3 !important;grid-row:2 !important}
+.pf-row-logo{grid-row:1 / 3 !important}
+}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<nav class="pf-nav" style="width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;position:sticky;top:0;z-index:50;background:color-mix(in oklab, var(--bg-page) 88%, transparent);backdrop-filter:blur(8px)">
+<a href="#" style="font:700 1.4rem var(--font-display);color:var(--ink);letter-spacing:var(--tracking-tight);text-decoration:none;cursor:pointer">Eddy Zhang</a>
+<div class="pf-nav-links" style="display:flex;gap:28px;align-items:center">
+<a href="#about" style="font:var(--text-body-sm);font-weight:600;color:var(--text-secondary);text-decoration:none">About</a>
+<a href="#projects" style="font:var(--text-body-sm);font-weight:600;color:var(--text-secondary);text-decoration:none">Projects</a>
+<a href="#experience" style="font:var(--text-body-sm);font-weight:600;color:var(--text-secondary);text-decoration:none">Experience</a>
+<a href="#education" style="font:var(--text-body-sm);font-weight:600;color:var(--text-secondary);text-decoration:none">Education</a>
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Button" from="./ds-base.js" size="sm" variant="secondary" as="a" href="{{ resumeUrl }}" download="" hint-size="auto,36px">{{ resumeLabel }}</x-import>
+</div>
+<div class="pf-nav-mobile" style="display:none;align-items:center;gap:14px">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Button" from="./ds-base.js" size="sm" variant="secondary" as="a" href="{{ resumeUrl }}" download="" hint-size="auto,36px">{{ resumeLabel }}</x-import>
+<div onClick="{{ toggleMenu }}" style="display:flex;flex-direction:column;gap:5px;padding:8px;cursor:pointer">
+<div style="width:20px;height:2px;background:var(--ink)"></div>
+<div style="width:20px;height:2px;background:var(--ink)"></div>
+<div style="width:20px;height:2px;background:var(--ink)"></div>
+</div>
+</div>
+</nav>
+<sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:2px;padding:8px 40px 20px;border-bottom:1px solid var(--border-default);width:100%;box-sizing:border-box">
+<a href="#about" onClick="{{ toggleMenu }}" style="padding:12px 0;font:var(--text-body);font-weight:600;color:var(--text-secondary);text-decoration:none">About</a>
+<a href="#projects" onClick="{{ toggleMenu }}" style="padding:12px 0;font:var(--text-body);font-weight:600;color:var(--text-secondary);text-decoration:none">Projects</a>
+<a href="#experience" onClick="{{ toggleMenu }}" style="padding:12px 0;font:var(--text-body);font-weight:600;color:var(--text-secondary);text-decoration:none">Experience</a>
+<a href="#education" onClick="{{ toggleMenu }}" style="padding:12px 0;font:var(--text-body);font-weight:600;color:var(--text-secondary);text-decoration:none">Education</a>
+</div>
+</sc-if>
+
+<section style="position:relative;overflow:hidden;padding:24px 0 64px;background:linear-gradient(180deg,var(--blue-50) 0%,var(--bg-page) 78%);min-height:74vh;display:flex;align-items:center">
+<div style="position:absolute;top:-140px;left:-110px;width:420px;height:420px;border-radius:50%;background:var(--blue-200);filter:blur(90px);opacity:.6"></div>
+<div style="position:absolute;bottom:-160px;right:-120px;width:400px;height:400px;border-radius:50%;background:var(--lavender-200);filter:blur(90px);opacity:.5"></div>
+<div class="pf-hero-grid" style="position:relative;max-width:960px;margin:0 auto;width:100%;padding:0 32px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:18px">
+<h1 style="font:var(--text-display-2);color:var(--ink);letter-spacing:-0.02em;margin:0">Hi, I'm Eddy!&nbsp;👋</h1>
+<p style="font: var(--text-body-lg); color: var(--text-secondary); margin: 0">I am a Master of Science in Applied Computing (Artificial Intelligence) student at the University of Toronto. I like building things at the intersection of robotics, control, and machine learning.</p>
+<a href="#about" style="font:var(--text-body-sm);font-weight:600;color:var(--accent-hover);text-decoration:none">Learn more about me →</a>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Button" from="./ds-base.js" variant="primary" as="a" href="#projects">View my work</x-import>
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Button" from="./ds-base.js" variant="secondary" as="a" href="{{ resumeUrl }}" download="">Download resume</x-import>
+</div>
+<div style="display:flex;gap:10px;margin-top:4px">
+<a href="https://github.com/edzhangg" aria-label="github" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.92 3.19 9.09 7.62 10.56.56.1.76-.24.76-.54 0-.27-.01-1.17-.02-2.12-3.1.67-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.63-1.24-1.63-1.01-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.24.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.6 10.6 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.23-5.09 5.5.4.35.75 1.03.75 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.76.54 4.42-1.48 7.61-5.65 7.61-10.56C23.02 5.24 18.27.5 12 .5Z"></path></svg></a>
+<a href="https://www.linkedin.com/in/edzhangg/" aria-label="linkedin" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"></path></svg></a>
+<a href="mailto:edzhangg@gmail.com" aria-label="mail" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><i data-lucide="mail" style="width:16px;height:16px"></i></a>
+</div>
+</div>
+<div class="pf-hero-portrait" style="justify-self:center">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Avatar" from="./ds-base.js" size="280" hint-size="280px,280px">
+<image-slot id="hero-portrait" placeholder="Headshot" shape="rect" style="width:280px;height:280px"></image-slot>
+</x-import>
+</div>
+</div>
+</section>
+
+<div style="max-width:960px;margin:0 auto;padding:0 32px 40px;width:100%">
+
+<section id="about" style="padding:56px 0;display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--border-default)">
+<div class="pf-label-lg"><x-import component-from-global-scope="AlcoveDesignSystem_03c795.SectionLabel" from="./ds-base.js">About me</x-import></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<p style="font:var(--text-body);color:var(--text-secondary);margin:0">I just wrapped up my undergrad in Mechatronics Engineering at the University of Waterloo, where I spent most of my time in labs building things that move — motors, controllers, cameras, and the code that ties them together. This fall I'm starting a Master's in Applied Computing at the University of Toronto, focused on AI, to dig deeper into the machine learning side of that equation.</p>
+<p style="font:var(--text-body);color:var(--text-secondary);margin:0">Outside of coursework, I like picking a hard, hands-on problem — like getting a camera to balance a ball on a platform in real time — and just building until it works. I'm most interested in robotics and machine learning, and where the two overlap.</p>
+</div>
+</section>
+
+<section id="projects" style="padding:56px 0;display:flex;flex-direction:column;gap:28px;border-top:1px solid var(--border-default)">
+<div class="pf-label-lg"><x-import component-from-global-scope="AlcoveDesignSystem_03c795.SectionLabel" from="./ds-base.js">Projects</x-import></div>
+<div class="pf-proj-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="2">
+<div onClick="{{ p.onOpen }}" style="cursor:pointer">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.ProjectCard" from="./ds-base.js" title="{{ p.title }}" description="{{ p.tagline }}" tags="{{ p.tools }}" hint-size="100%,340px">
+<image-slot id="{{ p.slotId }}" placeholder="{{ p.imgPlaceholder }}"></image-slot>
+</x-import>
+</div>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{ selectedProject }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeProject }}" style="position:fixed;inset:0;background:oklch(20% 0.02 260/0.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:24px">
+<div onClick="{{ stopClick }}" style="background:var(--surface);border-radius:var(--radius-xl);max-width:680px;width:100%;max-height:88vh;overflow:hidden;position:relative;box-shadow:var(--shadow-lg);display:flex;flex-direction:column">
+<button onClick="{{ closeProject }}" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--surface);box-shadow:var(--shadow-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink);z-index:1">✕</button>
+<div style="overflow-y:auto">
+<div style="aspect-ratio:16/9">
+<image-slot id="{{ selectedProject.slotId }}-detail" placeholder="{{ selectedProject.imgPlaceholder }}" style="width:100%;height:100%"></image-slot>
+</div>
+<div style="padding:32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font:var(--text-h1);color:var(--ink);margin:0">{{ selectedProject.title }}</h3>
+<p style="font:var(--text-body-lg);font-weight:600;color:var(--accent-hover);margin:0">{{ selectedProject.tagline }}</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{ selectedProject.bullets }}" as="b" hint-placeholder-count="2">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<span style="color:var(--accent-hover);font:var(--text-body)">↳</span>
+<span style="font:var(--text-body);color:var(--text-secondary)">{{ b }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ selectedProject.tools }}" as="t" hint-placeholder-count="4">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Tag" from="./ds-base.js" hint-size="auto,28px">{{ t }}</x-import>
+</sc-for>
+</div>
+<a href="{{ githubUrl }}" target="_blank" rel="noopener" style="font:var(--text-body);font-weight:700;color:var(--ink);text-decoration:none">View on GitHub →</a>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<section id="experience" style="padding:56px 0;display:flex;flex-direction:column;gap:24px;border-top:1px solid var(--border-default)">
+<div class="pf-label-lg"><x-import component-from-global-scope="AlcoveDesignSystem_03c795.SectionLabel" from="./ds-base.js">Experience</x-import></div>
+<div style="display:flex;flex-direction:column" class="pf-exp-list">
+<sc-for list="{{ experience }}" as="x" hint-placeholder-count="2">
+<div class="pf-row pf-exp-row" style="display:grid;grid-template-columns:44px 200px 1fr;gap:16px;padding:20px 0;align-items:start">
+<div class="pf-row-logo" style="width:44px;height:44px">
+<image-slot id="{{ x.logoId }}" shape="rounded" radius="10" style="width:44px;height:44px" placeholder="logo"></image-slot>
+</div>
+<div class="pf-row-meta">
+<div style="font:var(--text-body-sm);font-weight:700;color:var(--accent-hover)">{{ x.years }}</div>
+<div style="font:var(--text-body-sm);color:var(--text-muted);margin-top:4px">{{ x.company }}</div>
+<div style="font:var(--text-body-sm);color:var(--text-muted)">{{ x.location }}</div>
+</div>
+<div class="pf-row-content">
+<div style="font:var(--text-h3);color:var(--ink);margin-bottom:8px">{{ x.role }}</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ x.bullets }}" as="b" hint-placeholder-count="2">
+<div style="font:var(--text-body-sm);color:var(--text-secondary)">{{ b }}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="education" style="padding:56px 0;display:flex;flex-direction:column;gap:24px;border-top:1px solid var(--border-default)">
+<div class="pf-label-lg"><x-import component-from-global-scope="AlcoveDesignSystem_03c795.SectionLabel" from="./ds-base.js">Education</x-import></div>
+<sc-for list="{{ education }}" as="e" hint-placeholder-count="2">
+<div class="pf-row pf-edu-row" style="display:grid;grid-template-columns:44px 200px 1fr;gap:16px;padding:20px 0;align-items:start">
+<div class="pf-row-logo" style="width:44px;height:44px">
+<image-slot id="{{ e.logoId }}" shape="rounded" radius="10" style="width:44px;height:44px" placeholder="logo"></image-slot>
+</div>
+<div class="pf-row-meta">
+<div style="font:var(--text-body-sm);font-weight:700;color:var(--accent-hover)">{{ e.years }}</div>
+<div style="font:var(--text-body-sm);color:var(--text-muted);margin-top:4px">{{ e.school }}</div>
+</div>
+<div class="pf-row-content">
+<div style="font:var(--text-h3);color:var(--ink);margin-bottom:8px">{{ e.degree }}</div>
+<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+<sc-for list="{{ e.awards }}" as="a" hint-placeholder-count="1">
+<div style="font:var(--text-body-sm);color:var(--text-secondary)">{{ a }}</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ e.coursework }}" as="c" hint-placeholder-count="2">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Tag" from="./ds-base.js" hint-size="auto,28px">{{ c }}</x-import>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section id="contact" style="padding:56px 0 32px;display:flex;flex-direction:column;gap:32px;border-top:1px solid var(--border-default)">
+<div style="background:var(--ink);border-radius:var(--radius-xl);padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<div style="font:var(--text-label);letter-spacing:0.06em;text-transform:uppercase;color:var(--blue-300)">Let's connect</div>
+<h2 style="font:var(--text-h1);color:var(--surface);margin:0">Recruiting, research, or just want to say hi.</h2>
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+<x-import component-from-global-scope="AlcoveDesignSystem_03c795.Button" from="./ds-base.js" variant="accent" as="a" href="mailto:edzhangg@gmail.com">edzhangg@gmail.com</x-import>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border-default);flex-wrap:wrap;gap:12px">
+<span style="font:var(--text-body-sm);color:var(--text-muted)"><b>Eddy Zhang</b><br>MScAC Student @ University of Toronto</span>
+<div style="display:flex;gap:10px">
+<a href="https://github.com/edzhangg" aria-label="github" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.92 3.19 9.09 7.62 10.56.56.1.76-.24.76-.54 0-.27-.01-1.17-.02-2.12-3.1.67-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.63-1.24-1.63-1.01-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.24.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.43-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.6 10.6 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.28-2.61 5.23-5.09 5.5.4.35.75 1.03.75 2.08 0 1.5-.01 2.71-.01 3.08 0 .3.2.65.76.54 4.42-1.48 7.61-5.65 7.61-10.56C23.02 5.24 18.27.5 12 .5Z"></path></svg></a>
+<a href="https://www.linkedin.com/in/edzhangg/" aria-label="linkedin" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"></path></svg></a>
+<a href="mailto:edzhangg@gmail.com" aria-label="mail" style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gray-100);color:var(--ink);text-decoration:none"><i data-lucide="mail" style="width:16px;height:16px"></i></a>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const PROJECTS_BASE = [
+  {
+    slotId: 'stewart',
+    title: 'Ball-Balancing Stewart Platform',
+    tagline: 'Real-time computer vision + PID control on a 6-DOF platform',
+    imgPlaceholder: 'stewart platform demo photo/video',
+    tools: ['Python', 'OpenCV', 'PID Control', 'Embedded'],
+    bullets: [
+      'Used OpenCV in Python to track a ping-pong ball\u2019s displacement across 3 axes on the platform in real time.',
+      'Designed and tuned PID controllers to drive motor adjustments from live position feedback, keeping the ball balanced.'
+    ]
+  },
+  {
+    slotId: 'llm-agent',
+    title: 'LLM-Based Investing Agent',
+    tagline: 'An LLM agent that reasons over live market data',
+    imgPlaceholder: 'investing agent UI screenshot',
+    tools: ['Python', 'LangChain', 'OpenAI API'],
+    bullets: [
+      'Built an agent with LangChain and the OpenAI API to perform market analysis over live price data and trends.'
+    ]
+  }
+];
+
+const EDUCATION = [
+  {
+    years: '2026 \u2013 2027', degree: 'MScAC, Applied Computing (AI)', school: 'University of Toronto', logoId: 'logo-uoft',
+    coursework: ['coursework placeholder', 'coursework placeholder'],
+    awards: ['award/honor placeholder']
+  },
+  {
+    years: '2021 \u2013 2026', degree: 'BASc, Mechatronics Engineering', school: 'University of Waterloo', logoId: 'logo-waterloo',
+    coursework: ['coursework placeholder', 'coursework placeholder', 'coursework placeholder'],
+    awards: ['award/honor placeholder', 'award/honor placeholder']
+  }
+];
+
+const EXPERIENCE = [
+  {
+    years: 'Jan 2026 \u2013 Present', role: 'AI Data Trainer (Independent Contractor)', company: 'Cohere', location: 'Remote, Canada', logoId: 'logo-cohere',
+    bullets: [
+      'Evaluated and ranked LLM outputs across diverse formats, creating datasets for model training and evaluation.',
+      'Provided detailed feedback on model response preferences and failure modes to improve training pipelines.'
+    ]
+  },
+  {
+    years: 'Jan 2025 \u2013 Aug 2025', role: 'Software Engineering Intern', company: 'Huawei Canada', location: 'Markham, ON', logoId: 'logo-huawei',
+    bullets: [
+      'Implemented an agentic deep-research and report-writing pipeline using LLMs with Python (LangChain, FastAPI), improving report quality and speed.',
+      'Integrated a RAG pipeline across Neo4j (knowledge graph), ChromaDB (vector database), and web scrapers to ground LLM outputs and reduce hallucinations.',
+      'Trained a U-Net model.'
+    ]
+  }
+];
+
+class Component extends DCLogic {
+  state = { selectedProjectIndex: null, mobileMenuOpen: false };
+
+  componentDidMount() {
+    [100, 300, 600, 1000, 1800, 3000].forEach(ms => setTimeout(() => { if (window.lucide) window.lucide.createIcons(); }, ms));
+  }
+  componentDidUpdate() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  renderVals() {
+    return {
+      projects: PROJECTS_BASE.map((p, i) => ({ ...p, onOpen: () => this.setState({ selectedProjectIndex: i }) })),
+      education: EDUCATION, experience: EXPERIENCE,
+      githubUrl: 'https://github.com/edzhangg',
+      resumeUrl: './assets/EddyZhang_Resume.pdf',
+      resumeLabel: 'Resume',
+      selectedProject: this.state.selectedProjectIndex != null ? PROJECTS_BASE[this.state.selectedProjectIndex] : null,
+      closeProject: () => this.setState({ selectedProjectIndex: null }),
+      stopClick: (e) => e.stopPropagation(),
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      toggleMenu: () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }))
+    };
+  }
+}
+</script>
+</body>
+</html>
